@@ -1571,7 +1571,6 @@ th {
     async function sbRest(path, opts = {}) {
       const headers = {
         "apikey": SUPABASE_KEY,
-        "Authorization": "Bearer " + SUPABASE_KEY,
         "Content-Type": "application/json",
         ...(opts.headers || {})
       };
@@ -1780,7 +1779,7 @@ th {
           </div>
           <div class="form-group">
             <label class="form-label" for="pin-input">${isHi ? "4-अंकीय PIN" : "4-digit PIN"}</label>
-            <input class="form-input" id="pin-input" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required placeholder="••••" />
+            <input class="form-input" id="pin-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••" />
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px">
             <button type="button" class="btn btn-secondary" id="ph-cancel">${esc(t("cancel_btn"))}</button>
